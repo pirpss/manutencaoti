@@ -1,4 +1,3 @@
-<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
@@ -106,7 +105,7 @@
 <body>
 
     <div class="top-bar">
-        📍 Uberaba, MG - Brasil | 🕒 <span id="clock">Carregando horário...</span>
+        📍 Uberaba, MG - Brasil | 🕒 <span id="clock">00:00:00</span>
     </div>
 
     <header>
@@ -200,14 +199,15 @@
         const ADMIN_PASS = 'Rafa@360180';
         const ADMIN_NAME = 'Rafael Florencio Santos';
 
-        // FUNÇÃO DO RELÓGIO (BR)
+        // FUNÇÃO DO RELÓGIO (BR - GMT-3)
         function atualizarRelogio() {
             const agora = new Date();
             const horarioBrasilia = agora.toLocaleTimeString('pt-BR', {
                 timeZone: 'America/Sao_Paulo',
                 hour: '2-digit',
                 minute: '2-digit',
-                second: '2-digit'
+                second: '2-digit',
+                hour12: false
             });
 
             const elementoRelogio = document.getElementById('clock');
@@ -216,9 +216,9 @@
             }
         }
 
-        // Inicia o relógio
+        // Executa imediatamente e depois a cada segundo
+        atualizarRelogio();
         setInterval(atualizarRelogio, 1000);
-        atualizarRelogio(); // Chamada imediata
 
         // LOGIN
         window.doLogin = function() {
