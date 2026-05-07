@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rafael Santos - Soluções em TI | Uberaba, MG</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-color: #0b1120;
+            --section-bg: #111827;
+            --text-light: #f8fafc;
+            --text-muted: #94a3b8;
+            --primary-accent: #00FF66;
+            --secondary-accent: #FFD700;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-color);
+            color: var(--text-light);
+            font-family: 'Montserrat', sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* BARRA SUPERIOR ATUALIZADA */
+        .top-bar {
+            background-color: #020C1B;
+            color: var(--primary-accent);
+            text-align: center;
+            padding: 10px 0;
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            border-bottom: 1px solid rgba(0, 255, 102, 0.2);
+        }
+
+        header {
+            background-color: rgba(11, 17, 32, 0.95);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(5px);
+        }
+
+        .header-content { display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 24px; font-weight: 900; text-transform: uppercase; }
+        .logo span { color: var(--primary-accent); }
+
+        .auth-buttons button {
+            background: transparent;
+            border: 1px solid var(--primary-accent);
+            color: var(--primary-accent);
+            padding: 8px 15px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 700;
+            transition: 0.3s;
+        }
+
+        .auth-buttons button:hover { background: var(--primary-accent); color: #020C1B; }
+
+        .hero { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; padding: 60px 0; gap: 40px; }
+        .experience-badge { display: inline-block; background-color: rgba(0, 255, 102, 0.1); color: var(--primary-accent); padding: 8px 16px; border-radius: 50px; font-weight: 700; font-size: 14px; margin-bottom: 20px; border: 1px solid rgba(0, 255, 102, 0.3); }
+        .hero-text h1 { font-size: 42px; font-weight: 900; line-height: 1.2; margin-bottom: 20px; }
+        .hero-text h1 span { color: var(--primary-accent); }
+
+        .ad-card { background-color: #0A192F; width: 100%; max-width: 400px; border-radius: 16px; padding: 30px; box-shadow: 0 20px 40px rgba(0,0,0,0.6); display: flex; flex-direction: column; position: relative; overflow: hidden; }
+        .headline { color: #FFFFFF; font-size: 26px; font-weight: 900; text-transform: uppercase; }
+        .checklist { list-style: none; padding: 0; margin: 20px 0; }
+        .checklist li { font-size: 14px; margin-bottom: 10px; display: flex; align-items: center; }
+        .checklist li::before { content: '✓'; color: #00FF66; margin-right: 10px; font-weight: 900; }
+        
+        .pricing-box { background-color: #020C1B; border: 2px solid #00FF66; border-radius: 12px; padding: 16px; margin-bottom: 20px; }
+        .price-row { display: flex; justify-content: space-between; color: white; font-weight: 700; }
+        .price-row span { color: #00FF66; }
+
+        .cta-button { display: flex; justify-content: center; align-items: center; background-color: #00FF66; color: #0A192F; text-decoration: none; padding: 18px; border-radius: 12px; font-weight: 900; text-transform: uppercase; box-shadow: 0 5px 15px rgba(0, 255, 102, 0.25); transition: 0.2s; }
+
+        .reviews-section { background-color: var(--section-bg); padding: 60px 0; }
+        .comment-card { background: #0A192F; padding: 20px; border-radius: 12px; border-left: 4px solid var(--primary-accent); margin-bottom: 15px; }
+        .btn-delete { background: #ef4444; color: white; border: none; padding: 5px 10px; border-radius: 4px; cursor: pointer; font-size: 11px; margin-top: 10px; }
+        
+        .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); display: none; justify-content: center; align-items: center; z-index: 1000; }
+        .modal-content { background: #0A192F; padding: 30px; border-radius: 12px; width: 350px; border: 1px solid var(--primary-accent); position: relative; }
+        .form-group { margin-bottom: 15px; }
+        .form-group input { width: 100%; padding: 10px; background: #020C1B; border: 1px solid #333; color: white; border-radius: 6px; box-sizing: border-box; }
+
+        footer { background-color: #020C1B; padding: 40px 0; text-align: center; border-top: 2px solid var(--primary-accent); }
+        .visitor-counter { color: var(--text-muted); font-size: 14px; }
+        .visitor-counter span { color: var(--primary-accent); font-weight: 900; font-size: 20px; }
+        .admin-badge { background: #ef4444; color: white; font-size: 10px; padding: 2px 6px; border-radius: 4px; margin-left: 10px; }
+    </style>
+</head>
+<body>
+
+    <div class="top-bar">
+        📍 Uberaba, MG - Brasil | 🕒 <span id="clock">00:00:00</span>
+    </div>
+
+    <header>
+        <div class="container header-content">
+            <div class="logo">RAFAEL<span>.</span>TI</div>
+            <div class="auth-buttons">
+                <span id="user-greeting" style="display: none; margin-right: 15px; font-weight: bold;"></span>
+                <button id="btn-login" onclick="openModal()">Área do Cliente</button>
+                <button id="btn-logout" onclick="doLogout()" style="display: none; color: #ef4444; border-color: #ef4444;">Sair</button>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero container">
+        <div class="hero-text">
+            <div class="experience-badge">🚀 16 Anos de Experiência em TI</div>
+            <h1>Seu computador com performance <span>Profissional</span></h1>
+            <p>Atendimento especializado em <strong>Uberaba</strong>. Trago a agilidade da TI corporativa para resolver lentidões no seu PC ou Notebook hoje mesmo.</p>
+        </div>
+
+        <div class="ad-container">
+            <div class="ad-card">
+                <h1 class="headline">SERVIÇO <span style="color:#FFD700">VIP</span></h1>
+                <ul class="checklist">
+                    <li>Agilidade na Entrega</li>
+                    <li>Qualidade Garantida</li>
+                    <li>Suporte Pós-Formatação</li>
+                </ul>
+                <div class="pricing-box">
+                    <div class="price-row">Formatação <span>R$ 100</span></div>
+                    <div class="price-row" style="margin-top:10px">Com Backup <span>R$ 150</span></div>
+                </div>
+                <a href="https://wa.me/5534999776787" target="_blank" class="cta-button">Falar no WhatsApp</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="reviews-section container">
+        <h2 style="text-align:center">O que dizem os clientes</h2>
+        <div class="login-warning" id="login-warning" style="text-align:center; margin-bottom:20px">
+            Faça <a href="javascript:void(0)" onclick="openModal()" style="color:var(--primary-accent)">Login</a> para deixar seu feedback.
+        </div>
+
+        <div class="review-form-container" id="review-form" style="display:none; max-width:600px; margin: 0 auto 30px auto;">
+            <div id="star-selector" style="font-size:24px; color:#FFD700; cursor:pointer; margin-bottom:10px">
+                <span data-v="1">★</span><span data-v="2">★</span><span data-v="3">★</span><span data-v="4">★</span><span data-v="5">★</span>
+            </div>
+            <textarea id="comment-text" style="width:100%; height:80px; background:#0b1120; color:white; border:1px solid #333; padding:10px; border-radius:8px" placeholder="Sua experiência..."></textarea>
+            <button class="btn-submit" onclick="submitReview()" style="margin-top:10px; background:var(--primary-accent); border:none; padding:10px 20px; border-radius:8px; cursor:pointer; font-weight:bold">Publicar Avaliação</button>
+        </div>
+
+        <div id="comments-list" style="max-width:800px; margin: 0 auto;"></div>
+    </section>
+
+    <footer>
+        <div class="visitor-counter">Visitantes Online: <br><span id="visit-count">0000</span></div>
+        <p style="margin-top:20px; font-size:12px; color:var(--text-muted)">Rafael Florencio Santos - Especialista em TI | 2026</p>
+    </footer>
+
+    <div class="modal-overlay" id="auth-modal">
+        <div class="modal-content">
+            <span onclick="closeModal()" style="position:absolute; top:10px; right:15px; cursor:pointer">✕</span>
+            <h3 style="text-align:center">Acessar Sistema</h3>
+            <div class="form-group"><input type="text" id="log-user" placeholder="Usuário"></div>
+            <div class="form-group"><input type="password" id="log-senha" placeholder="Senha"></div>
+            <button class="btn-submit" style="width:100%; padding:12px; background:var(--primary-accent); border:none; border-radius:6px; font-weight:bold; cursor:pointer" onclick="doLogin()">Entrar</button>
+            <p style="font-size:11px; text-align:center; color:var(--text-muted); margin-top:15px">Acesso administrativo para Rafael e clientes cadastrados.</p>
+        </div>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+        import { getDatabase, ref, push, onValue, remove, set, get } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
+
+        // CONFIGURAÇÃO DO FIREBASE (INSIRA SEUS DADOS AQUI)
+        const firebaseConfig = {
+            apiKey: "COLE_AQUI",
+            authDomain: "COLE_AQUI",
+            databaseURL: "COLE_AQUI",
+            projectId: "COLE_AQUI",
+            storageBucket: "COLE_AQUI",
+            messagingSenderId: "COLE_AQUI",
+            appId: "COLE_AQUI"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getDatabase(app);
+
+        // CONFIGURAÇÃO ADMIN
+        const ADMIN_USER = 'pirps';
+        const ADMIN_PASS = 'Rafa@360180';
+        const ADMIN_NAME = 'Rafael Florencio Santos';
+
+        // LOGIN
+        window.doLogin = function() {
+            const u = document.getElementById('log-user').value;
+            const p = document.getElementById('log-senha').value;
+            if (u === ADMIN_USER && p === ADMIN_PASS) {
+                localStorage.setItem('logged_user', ADMIN_NAME);
+                localStorage.setItem('user_role', 'admin');
+                alert("Bem-vindo de volta, Rafael!");
+            } else if(u !== "") {
+                localStorage.setItem('logged_user', u);
+                localStorage.setItem('user_role', 'user');
+            } else {
+                alert("Preencha os campos!"); return;
+            }
+            location.reload();
+        };
+
+        window.doLogout = function() {
+            localStorage.clear();
+            location.reload();
+        };
+
+        // CONTADOR DE VISITAS FIREBASE
+        const visitRef = ref(db, 'visits');
+        get(visitRef).then((snap) => {
+            let val = (snap.val() || 0) + 1;
+            set(visitRef, val);
+            document.getElementById('visit-count').innerText = val.toString().padStart(4, '0');
+        });
+
+        // COMENTÁRIOS FIREBASE
+        const commentsRef = ref(db, 'comments');
+        let selectedStars = 5;
+
+        window.submitReview = function() {
+            const text = document.getElementById('comment-text').value;
+            if(!text) return;
+            push(commentsRef, {
+                name: localStorage.getItem('logged_user'),
+                text: text,
+                stars: selectedStars,
+                date: new Date().getTime()
+            });
+            document.getElementById('comment-text').value = '';
+            alert("Avaliação enviada!");
+        };
+
+        window.deleteComment = function(id) {
+            if(confirm("Deseja apagar este comentário para todos os usuários?")) {
+                remove(ref(db, 'comments/' + id));
+            }
+        };
+
+        onValue(commentsRef, (snapshot) => {
+            const list = document.getElementById('comments-list');
+            list.innerHTML = '';
+            const data = snapshot.val();
+            const isAdmin = localStorage.getItem('user_role') === 'admin';
+            
+            for (let id in data) {
+                const c = data[id];
+                const div = document.createElement('div');
+                div.className = 'comment-card';
+                div.innerHTML = `
+                    <div style="display:flex; justify-content:space-between; align-items:center">
+                        <strong>${c.name} ${c.name === ADMIN_NAME ? '<span class="admin-badge">ADMIN</span>' : ''}</strong>
+                        <span style="color:#FFD700">${'★'.repeat(c.stars)}</span>
+                    </div>
+                    <p style="margin:10px 0; font-size:14px; color:#ccc">${c.text}</p>
+                    ${isAdmin ? `<button class="btn-delete" onclick="deleteComment('${id}')">🗑️ Excluir permanentemente</button>` : ''}
+                `;
+                list.prepend(div);
+            }
+        });
+
+        // UI HELPERS
+        if(localStorage.getItem('logged_user')) {
+            document.getElementById('btn-login').style.display = 'none';
+            document.getElementById('btn-logout').style.display = 'inline-block';
+            document.getElementById('user-greeting').style.display = 'inline';
+            document.getElementById('user-greeting').innerText = "Olá, " + localStorage.getItem('logged_user');
+            document.getElementById('review-form').style.display = 'block';
+            document.getElementById('login-warning').style.display = 'none';
+        }
+
+        window.openModal = () => document.getElementById('auth-modal').style.display = 'flex';
+        window.closeModal = () => document.getElementById('auth-modal').style.display = 'none';
+        
+        document.querySelectorAll('#star-selector span').forEach(s => {
+            s.onclick = () => {
+                selectedStars = s.dataset.v;
+                document.querySelectorAll('#star-selector span').forEach(i => i.style.opacity = i.dataset.v <= selectedStars ? '1' : '0.3');
+            }
+        });
+
+        setInterval(() => {
+            document.getElementById('clock').innerText = new Date().toLocaleTimeString('pt-BR', { timeZone: 'America/Sao_Paulo' });
+        }, 1000);
+    </script>
+</body>
+</html>
