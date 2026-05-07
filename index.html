@@ -32,7 +32,7 @@
             padding: 0 20px;
         }
 
-        /* BARRA SUPERIOR ATUALIZADA */
+        /* BARRA SUPERIOR */
         .top-bar {
             background-color: #020C1B;
             color: var(--primary-accent);
@@ -106,7 +106,7 @@
 <body>
 
     <div class="top-bar">
-        📍 Uberaba, MG - Brasil | 🕒 <span id="clock">00:00:00</span>
+        📍 Uberaba, MG - Brasil | 🕒 <span id="clock">Carregando horário...</span>
     </div>
 
     <header>
@@ -199,6 +199,26 @@
         const ADMIN_USER = 'pirps';
         const ADMIN_PASS = 'Rafa@360180';
         const ADMIN_NAME = 'Rafael Florencio Santos';
+
+        // FUNÇÃO DO RELÓGIO (BR)
+        function atualizarRelogio() {
+            const agora = new Date();
+            const horarioBrasilia = agora.toLocaleTimeString('pt-BR', {
+                timeZone: 'America/Sao_Paulo',
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit'
+            });
+
+            const elementoRelogio = document.getElementById('clock');
+            if (elementoRelogio) {
+                elementoRelogio.innerText = horarioBrasilia;
+            }
+        }
+
+        // Inicia o relógio
+        setInterval(atualizarRelogio, 1000);
+        atualizarRelogio(); // Chamada imediata
 
         // LOGIN
         window.doLogin = function() {
@@ -294,10 +314,6 @@
                 document.querySelectorAll('#star-selector span').forEach(i => i.style.opacity = i.dataset.v <= selectedStars ? '1' : '0.3');
             }
         });
-
-        setInterval(() => {
-            document.getElementById('clock').innerText = new Date().toLocaleTimeString('pt-BR', { timeZone: 'America/Sao_Paulo' });
-        }, 1000);
     </script>
 </body>
 </html>
